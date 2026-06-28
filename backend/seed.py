@@ -1,6 +1,8 @@
 """
-Seed script — run once to populate the database.
-Usage: python seed.py
+Seed script — run once to populate the database with an admin account and sample data.
+
+Usage:
+    python seed.py
 """
 
 from app.database import SessionLocal, engine
@@ -43,21 +45,25 @@ try:
 
     # ── Sample menu ─────────────────────────────────────────────
     menu_items = [
-        {"name": "Garlic Bread",         "category": "Starter", "price": 3.50,  "description": "Toasted bread with garlic butter"},
-        {"name": "Caesar Salad",          "category": "Starter", "price": 5.00,  "description": "Romaine lettuce, croutons, parmesan"},
-        {"name": "Soup of the Day",       "category": "Starter", "price": 4.50,  "description": "Chef daily soup selection"},
-        {"name": "Grilled Chicken",       "category": "Main",    "price": 12.50, "description": "Herb-marinated grilled chicken breast"},
-        {"name": "Beef Burger",           "category": "Main",    "price": 11.00, "description": "Angus beef patty, lettuce, tomato, cheese"},
-        {"name": "Pasta Carbonara",       "category": "Main",    "price": 10.00, "description": "Creamy carbonara with bacon"},
-        {"name": "Grilled Salmon",        "category": "Main",    "price": 14.50, "description": "Atlantic salmon with seasonal vegetables"},
-        {"name": "Vegetable Stir Fry",   "category": "Main",    "price": 9.50,  "description": "Seasonal vegetables in oyster sauce"},
-        {"name": "Chocolate Lava Cake",  "category": "Dessert", "price": 6.00,  "description": "Warm chocolate cake with vanilla ice cream"},
-        {"name": "Cheesecake",           "category": "Dessert", "price": 5.50,  "description": "New York-style cheesecake"},
-        {"name": "Ice Cream 3 scoops",   "category": "Dessert", "price": 4.00,  "description": "Choice of flavours"},
-        {"name": "Fresh Orange Juice",   "category": "Drink",   "price": 3.00,  "description": "Freshly squeezed"},
-        {"name": "Sparkling Water",      "category": "Drink",   "price": 2.00,  "description": "500ml bottle"},
-        {"name": "Soft Drink",           "category": "Drink",   "price": 2.50,  "description": "Coke, Sprite, Fanta"},
-        {"name": "Coffee",               "category": "Drink",   "price": 2.80,  "description": "Espresso, Latte, or Cappuccino"},
+        # Starters
+        {"name": "Garlic Bread",          "category": "Starter", "price": 3.50,  "description": "Toasted bread with garlic butter"},
+        {"name": "Caesar Salad",           "category": "Starter", "price": 5.00,  "description": "Romaine lettuce, croutons, parmesan"},
+        {"name": "Soup of the Day",        "category": "Starter", "price": 4.50,  "description": "Chef's daily soup selection"},
+        # Mains
+        {"name": "Grilled Chicken",        "category": "Main",    "price": 12.50, "description": "Herb-marinated grilled chicken breast"},
+        {"name": "Beef Burger",            "category": "Main",    "price": 11.00, "description": "Angus beef patty, lettuce, tomato, cheese"},
+        {"name": "Pasta Carbonara",        "category": "Main",    "price": 10.00, "description": "Creamy carbonara with bacon"},
+        {"name": "Grilled Salmon",         "category": "Main",    "price": 14.50, "description": "Atlantic salmon with seasonal vegetables"},
+        {"name": "Vegetable Stir Fry",    "category": "Main",    "price": 9.50,  "description": "Seasonal vegetables in oyster sauce"},
+        # Desserts
+        {"name": "Chocolate Lava Cake",   "category": "Dessert", "price": 6.00,  "description": "Warm chocolate cake with vanilla ice cream"},
+        {"name": "Cheesecake",            "category": "Dessert", "price": 5.50,  "description": "New York-style cheesecake"},
+        {"name": "Ice Cream (3 scoops)",  "category": "Dessert", "price": 4.00,  "description": "Choice of flavours"},
+        # Drinks
+        {"name": "Fresh Orange Juice",    "category": "Drink",   "price": 3.00,  "description": "Freshly squeezed"},
+        {"name": "Sparkling Water",       "category": "Drink",   "price": 2.00,  "description": "500ml bottle"},
+        {"name": "Soft Drink",            "category": "Drink",   "price": 2.50,  "description": "Coke, Sprite, Fanta"},
+        {"name": "Coffee",                "category": "Drink",   "price": 2.80,  "description": "Espresso, Latte, or Cappuccino"},
     ]
     for m in menu_items:
         if not db.query(models.Menu).filter(models.Menu.name == m["name"]).first():
